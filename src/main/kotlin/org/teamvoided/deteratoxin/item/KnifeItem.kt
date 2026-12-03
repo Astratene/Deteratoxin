@@ -119,13 +119,12 @@ class KnifeItem(settings: Properties) : TieredItem(Tiers.NETHERITE, settings) {
             val imbued = knife.get(IMBUED_EFFECT)
             if (imbued != null) {
                 if (knife.readied()) {
-                    if (tryApplyEffects(knife, player, player, imbued)) {
-                        //TODO blood particles maybe?
-                        player.customDamage(DeteratoxinDamageTypes.STABBED, 5f, player, player)
-                        player.playPlayerSound(SoundEvents.SILVERFISH_DEATH)
-                        player.cooldowns.addCooldown(knife.item, 450)
-                        knife.hurtIfAllowed(player, hand.toSlot())
-                    }
+                    //TODO blood particles maybe?
+                    player.customDamage(DeteratoxinDamageTypes.STABBED, 5f, player, player)
+                    player.playPlayerSound(SoundEvents.SILVERFISH_DEATH)
+                    player.cooldowns.addCooldown(knife.item, 450)
+                    knife.hurtIfAllowed(player, hand.toSlot())
+                    tryApplyEffects(knife, player, player, imbued)
                 } else {
                     knife.setReadyTicks(100)
                     player.cooldowns.addCooldown(knife.item, 5)
